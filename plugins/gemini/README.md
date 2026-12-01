@@ -124,7 +124,6 @@ All commands default to `gemini-4-hydrogen-high`, with reasoning effort pinned t
 | `--model` value | Resolves to |
 |-----------------|-------------|
 | *(omitted)* | `gemini-4-hydrogen-high` |
-| `flash` | `gemini-3.8-flash-high` — the previous generation |
 | `pro` | `gemini-4-neon-high` — the deeper model; higher recall on review (39/51) at about twice the latency, needs a paid Google AI Pro or Ultra plan |
 | anything else | passed to agy unchanged — run `agy models` for the list |
 

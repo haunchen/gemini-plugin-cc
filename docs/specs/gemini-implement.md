@@ -100,3 +100,8 @@ last_modified: 2026-08-14
 - **Decision**: 別名 `pro` → `gemini-4-neon-high`，與 review 的 `pro` 一致（見 gemini-review D30）；預設維持 Hydrogen
 - **Rationale**: 別名跨命令一致比各自挑模型重要，使用者不必記哪支命令的 `pro` 指什麼。Google 把 Neon 定位為寫程式與 agentic 工作的較深一檔，但本 repo 沒有 implement 的 eval，Neon 寫程式的品質未量
 - **Date**: 2026-11-19
+
+### D11: 拿掉 `flash` 別名
+- **Decision**: 不再認 `flash`，別名只剩 `pro`，與 review 一致（見 gemini-review D33）
+- **Rationale**: 目標 `gemini-3.8-flash-high` 已從 agy 下架，改指 Hydrogen 又與預設重複；別名跨命令一致的理由同 D10
+- **Date**: 2026-12-01

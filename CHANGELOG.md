@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 The two plugins are versioned and released independently. `gemini` uses the bare `vX.Y.Z` tags and plain `## [X.Y.Z]` headings below; `gemini-images` uses `gemini-images-vX.Y.Z` and `## [gemini-images X.Y.Z]`. They moved together up to `v0.2.0` (the agy migration shipped both at 0.2.0) and have diverged since, so a bare version here means `gemini` unless the heading says otherwise. See [CLAUDE.md](CLAUDE.md#releasing) for the tag rules and [Versioning](CLAUDE.md#versioning) for when to bump.
 
+## [0.3.3] — 2026-12-01
+
+`gemini` only. No agent prompt changed, so there is no need to re-run `/gemini:setup`.
+
+### Removed
+
+- **The `flash` alias.** It pointed at `gemini-3.8-flash-high`, which agy 1.5.20 no longer offers, so `--model flash` always failed. Re-pointing it at Hydrogen would only duplicate the default. `--model flash` is now passed to agy unchanged like any other value; omit `--model` for the fast default, use `pro` for the deeper model, or give a slug from `agy models`.
+
 ## [0.3.2] — 2026-11-19
 
 `gemini` only. No agent prompt changed, so there is no need to re-run `/gemini:setup`.
