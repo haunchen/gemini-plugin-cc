@@ -37,7 +37,7 @@ Claude Code plugin，透過 Antigravity CLI（`agy`）驅動 Gemini 提供第二
 
 ### R7: 模型切換參數
 - **Level**: MUST
-- **Description**: 所有 command 支援 `--model <value>` 參數，未指定時一律 `gemini-4-hydrogen-high`（effort 固定 high）。別名 `flash` → `gemini-3.8-flash-high`、`pro` → `gemini-4-neon-high`（保留供明示選用），其餘值原樣傳給 agy。
+- **Description**: 所有 command 支援 `--model <value>` 參數，未指定時一律 `gemini-4-hydrogen-high`（effort 固定 high）。別名只有 `pro` → `gemini-4-neon-high`（保留供明示選用），其餘值原樣傳給 agy。
 
 ### R8: Ask 提問功能
 - **Level**: MUST
@@ -298,3 +298,8 @@ Claude Code plugin，透過 Antigravity CLI（`agy`）驅動 Gemini 提供第二
 - **Decision**: `pro` 別名維持 `gemini-4-neon-high`，不改指 `gemini-4-carbon-high`；預設維持 Hydrogen
 - **Rationale**: Carbon 開放給 Google AI Pro 訂閱後，agy 1.5.15 可用 `gemini-4-carbon-high`。同一套 recall eval（fixture、rubric、judge 與 D30 逐字相同）三輪 39/51，與 Neon high 同分；fabrication 21/21；三輪逐題結果完全相同，也與 Neon high 逐題完全相同——G8、G9、DR2、LT2 照樣三輪全漏，沒有多抓任何一題。主套件單輪 12/13，卡在同一格 `ci-memory-optimization`：斷言 `--expose-gc` 不允許放在 `NODE_OPTIONS`、三支 workflow 會立刻失敗並標 HIGH，與 Neon 同一個誤報；同一格還把 `xlsx@0.18.5` override 的已知 CVE 標 MEDIUM 並列為要求修改的理由，Neon 與 Hydrogen 對同一點都只給標明「無法從 diff 查證」的 LOW，比 Neon 多一層過度升級。每案延遲約 270 秒（主套件 172 秒），是 Neon high 的 3.4～3.7 倍、Hydrogen high 的 7.7～9 倍，比 Neon xhigh 還慢；量測當天早上後端出過錯，延遲可能偏高，但結論不靠延遲——recall 逐題相同已無改換的理由。在 agy 1.5.15 補一輪 Hydrogen high（r4）13/17，與舊三輪的差異只落在原本就逐輪翻動的 DR1、G9、LT1、RR1，延遲同為約 31 秒，舊分數可直接對照。煙霧測試時兩次回 `failed to start conversation: backend returned an empty conversation id`，隨後自行恢復，正式三輪與主套件無 provider error
 - **Date**: 2026-11-24
+
+### D33: 拿掉 `flash` 別名
+- **Decision**: 所有 command 不再認 `flash`，別名只剩 `pro`；`--model flash` 照「其餘值」原樣傳給 agy
+- **Rationale**: D29 留下的目標 `gemini-3.8-flash-high` 在 agy 1.5.20 已下架，不在 `agy models` 清單、指定它會被拒，帶 `--model flash` 等於必定失敗。改指 Hydrogen 只是重複不帶 `--model` 的預設，沒有多給使用者任何選擇；留著反而讓人以為還有一個比預設更快的檔位。拿掉後別名只代表「比預設更深」的那一檔，要指定其他模型就給 `agy models` 列出的 slug
+- **Date**: 2026-12-01

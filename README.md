@@ -121,10 +121,10 @@ Run `agy` interactively once to refresh the OAuth token — `-p` (print) mode do
 ## Commands (gemini plugin)
 
 - `/gemini:setup` — check agy, install the agents, verify they took effect
-- `/gemini:review [path] [--spec <path>] [--model <m>]` — code review (default model: 3.6 Flash, high effort). `--spec` adds a spec-compliance verdict
+- `/gemini:review [path] [--spec <path>] [--model <m>]` — code review (default model: Gemini 4 Hydrogen, high effort). `--spec` adds a spec-compliance verdict
 - `/gemini:ask <question> [file] [--model <m>]` — free-form technical question
 - `/gemini:adversarial-review [path] [--model <m>]` — devil's advocate design challenge
-- `/gemini:implement <task> [--brief <path>] [--context <path>] [--model <m>]` — **writes to your files**. Default model: 3.7 Flash, high effort
+- `/gemini:implement <task> [--brief <path>] [--context <path>] [--model <m>]` — **writes to your files**. Default model: Gemini 4 Hydrogen, high effort
 
 > A `/gemini:security-review` command existed up to v0.1.0. It was removed in v0.2.0: agy declines security-audit requests (17 of 20 eval calls came back as "Sorry, I cannot fulfill your request to analyze or identify vulnerabilities"), even on a clean rename diff, so the command could not do its job. `/gemini:review` still flags security defects — it caught a SQL injection as `[HIGH]` on the same test case that the security command was refused on.
 
