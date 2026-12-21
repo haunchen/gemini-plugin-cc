@@ -68,7 +68,7 @@ agy plugin install "$(pwd)/plugins/gemini-images/agy"
 
 Expect `agents : 1 processed`. Re-running upgrades in place.
 
-Without this step the hook still returns a description, but a generic one — `--agent` silently ignores names it does not recognise, so nothing reports an error. Descriptions will be markdown-formatted, English or Simplified Chinese, and padded with filler instead of the compact single paragraph the prompt specifies.
+Without this step the Gemini half of every image read fails: agy rejects the call with `error: unknown agent "gemini-image-describe"` and a non-zero exit. The hook hides that error and falls back — with tesseract installed you get OCR text only, without it Claude reads the original image and the prompt cache takes the hit the plugin exists to prevent.
 
 ## Verification
 
@@ -104,7 +104,16 @@ Run `gemini` interactively once to complete Google OAuth.
 Default `OCR_LANG=chi_tra+eng` needs the `chi_tra` pack. Install via `brew install tesseract-lang` (macOS) or pick Traditional Chinese in UB-Mannheim's Windows installer. Override with e.g. `OCR_LANG=eng` if you don't want Chinese.
 
 **Gemini describes the wrong image / makes up content**
-Usually means agy couldn't actually load the file — `-p` mode doesn't always refresh a stale OAuth token. Run `agy` interactively once to refresh, then retry. The hook already passes `--add-dir <image dir>` so workspace sandboxing shouldn't be the culprit. Also confirm the agent is installed: `agy plugin install <repo>/plugins/gemini-images/agy` (an unknown `--agent` name is silently ignored, yielding a generic description).
+Usually means agy couldn't actually load the file — `-p` mode doesn't always refresh a stale OAuth token. Run `agy` interactively once to refresh, then retry. The hook already passes `--add-dir <image dir>` so workspace sandboxing shouldn't be the culprit.
+
+**Only OCR text comes back, or Claude reads the original image**
+The Gemini call is failing, and the hook discards agy's error output. Run it by hand to see the reason:
+
+```bash
+agy --agent gemini-image-describe -p "Reply with exactly: ok"; echo "exit=$?"
+```
+
+`error: unknown agent "gemini-image-describe"` means the agent is not installed — run `agy plugin install <repo>/plugins/gemini-images/agy` (step 2 above), then `doctor.sh` to confirm. An `invalid model selection` error means `AGY_MODEL` names a model agy no longer offers; check it against `agy models`.
 
 **Large images time out**
 Install ImageMagick to enable resize. Without resize, Gemini receives the original image and may hit token limits.

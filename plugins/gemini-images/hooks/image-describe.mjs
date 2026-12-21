@@ -15,8 +15,10 @@ const imageDir = dirname(imagePath);
 // The system prompt lives in the gemini-image-describe agent, installed via
 // `agy plugin install <plugin-root>/agy`. agy has no per-call system prompt
 // injection (no GEMINI_SYSTEM_MD equivalent), so the prompt must be
-// registered up front. Note that --agent silently ignores unknown names:
-// a missing install yields a generic description instead of an error.
+// registered up front. If the agent is not installed, agy rejects the call
+// (`error: unknown agent "gemini-image-describe"` on stderr, empty stdout,
+// non-zero exit), so this script exits 1 and the caller falls back to OCR
+// text or the original image. The fix is to install the agent.
 const prompt = `Read this image: ${imagePath}`;
 
 // agy sandboxes file reads to its workspace. Include the image's dir so it
