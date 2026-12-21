@@ -4,6 +4,33 @@ All notable changes to this project are documented here.
 
 The two plugins are versioned and released independently. `gemini` uses the bare `vX.Y.Z` tags and plain `## [X.Y.Z]` headings below; `gemini-images` uses `gemini-images-vX.Y.Z` and `## [gemini-images X.Y.Z]`. They moved together up to `v0.2.0` (the agy migration shipped both at 0.2.0) and have diverged since, so a bare version here means `gemini` unless the heading says otherwise. See [CLAUDE.md](CLAUDE.md#releasing) for the tag rules and [Versioning](CLAUDE.md#versioning) for when to bump.
 
+## [0.4.0] — 2026-12-21
+
+`gemini` only. No agent prompt changed, so there is no need to re-run `/gemini:setup`. Needs an agy that lists `gemini-helium-*` in `agy models` (measured on 1.5.30); an older agy rejects the new default, so every command fails without `--model`.
+
+### Changed
+
+- **All commands now default to `gemini-helium-high`** instead of `gemini-4-hydrogen-high`. Helium was released on 2026-12-18 at the same price as Hydrogen. `--model pro` still resolves to `gemini-4-neon-high`. To keep the old default, pass `--model gemini-4-hydrogen-high`.
+
+### Why Helium
+
+Measured on agy 1.5.30 with the recall eval's fixtures and rubrics, Helium and Hydrogen interleaved in one batch, three rounds each. The judge was a different provider from earlier runs, so these numbers compare only with each other, not with the tables in 0.3.1 and 0.3.2:
+
+| Model | Recall | Fabrication gates | Main suite | Avg. output tokens per case | Avg. latency per case |
+|-------|--------|-------------------|------------|-----------------------------|-----------------------|
+| `gemini-helium-high` | 40/51 (78%) | 20/21 | 12/13 | ~8,900 | ~34 s |
+| `gemini-4-hydrogen-high` | ~32/51 (63%) | 21/21 | 11/13 | ~6,800 | ~29 s |
+
+Hydrogen's raw recall was 30/51; two judge FAILs were misjudged on manual review, hence ~32. Helium's gains are stable across rounds on seven defects; both still miss the same three. The costs are real: one round rated a missing guard on `TRUNCATE CASCADE` as MEDIUM in a fabrication case, output runs about 30% longer, and Helium repeats the `--expose-gc` main-suite false positive seen with Argon, Neon and Carbon. Hydrogen xhigh, one round in the same batch, scored 13/17 at ~23,600 tokens and ~95 s per case. `/gemini:implement` follows review onto Helium; its code-writing quality has not been measured here.
+
+## [gemini-images 0.3.0] — 2026-12-21
+
+`gemini-images` only. Needs an agy that lists `gemini-helium-*` in `agy models` (measured on 1.5.30).
+
+### Changed
+
+- **The default `AGY_MODEL` is now `gemini-helium-high`**, following the `gemini` plugin. On an older agy the slug is rejected and the Gemini half of every image read fails, leaving OCR text only (or the raw image without tesseract). Set `AGY_MODEL=gemini-4-hydrogen-high` to keep the old model.
+
 ## [0.3.3] — 2026-12-01
 
 `gemini` only. No agent prompt changed, so there is no need to re-run `/gemini:setup`.
@@ -263,6 +290,8 @@ Initial open-source release.
 - **`gemini-images`** — `PreToolUse` hook on `Read` that resizes an image, describes it through Gemini, runs tesseract OCR in parallel, and hands Claude the text so the prompt cache survives.
 - promptfoo eval suite with LLM-as-judge rubrics over real-world diffs.
 
+[0.4.0]: https://github.com/haunchen/gemini-plugin-cc/compare/v0.3.3...v0.4.0
+[gemini-images 0.3.0]: https://github.com/haunchen/gemini-plugin-cc/compare/gemini-images-v0.2.2...gemini-images-v0.3.0
 [0.3.2]: https://github.com/haunchen/gemini-plugin-cc/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/haunchen/gemini-plugin-cc/compare/v0.3.0...v0.3.1
 [gemini-images 0.2.2]: https://github.com/haunchen/gemini-plugin-cc/compare/gemini-images-v0.2.1...gemini-images-v0.2.2

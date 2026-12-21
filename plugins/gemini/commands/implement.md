@@ -28,11 +28,11 @@ Keep the output as BEFORE. If it is non-empty, tell the user which files are alr
 
 ## Step 2: Parse arguments
 
-`--model <value>`: extract as MODEL and remove the pair from $ARGUMENTS. If absent, MODEL = `gemini-4-hydrogen-high`.
+`--model <value>`: extract as MODEL and remove the pair from $ARGUMENTS. If absent, MODEL = `gemini-helium-high`.
 
 Alias: `pro` → `gemini-4-neon-high`. Anything else passes through unchanged (`agy models` lists the slugs).
 
-The default matches `/gemini:review`. Google positions Hydrogen as the 3.8 Flash replacement for coding and agentic work; its implement quality has not been measured on this repo yet.
+The default matches `/gemini:review`. Helium's implement quality has not been measured on this repo yet.
 
 `--brief <path>`: Read the file and use its contents as BRIEF. Remove the pair from $ARGUMENTS. If the path does not exist, say which one and stop.
 

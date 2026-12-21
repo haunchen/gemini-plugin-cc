@@ -10,10 +10,10 @@ Perform a code review using Gemini via the Antigravity CLI (`agy`). This gives y
 
 Check if $ARGUMENTS contains `--model <value>`:
 - If yes: extract the value as MODEL, remove `--model <value>` from $ARGUMENTS
-- If no: set MODEL = `gemini-4-hydrogen-high`
+- If no: set MODEL = `gemini-helium-high`
 
 Map the alias to an agy model slug:
-- `pro` → `gemini-4-neon-high` — the deeper model; higher review recall than Hydrogen at about twice the latency, available for explicit opt-in (needs a paid Google AI Pro or Ultra plan)
+- `pro` → `gemini-4-neon-high` — the deeper model, for explicit opt-in (needs a paid Google AI Pro or Ultra plan)
 - Anything else is passed through unchanged (run `agy models` to list available slugs).
 
 ## Step 1b: Parse --spec parameter

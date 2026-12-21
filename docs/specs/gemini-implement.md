@@ -91,7 +91,7 @@ last_modified: 2026-08-14
 - **Rationale**: 實測 `view_file` 可開啟 `--add-dir` 以外的任意絕對路徑。既有文件把唯讀描述為比 `--admin-policy` 更強的保證，該敘述對寫入成立、對讀取範圍不成立。實務上 review 不會亂讀，是因為 gemini-review 的 prompt 規定只讀 repository root 底下（見 gemini-review D16），那是行為約束不是機制邊界，兩者不應混為一談。此事與 implement 無直接關係，但在調查 implement 的圍籬時才被測出來，記於此並回頭修正 README
 - **Date**: 2026-08-14
 
-### D9: 預設改為 Gemini 4 Hydrogen high，與 review 相同
+### D9: 預設改為 Gemini 4 Hydrogen high，與 review 相同（預設部分已由 D12 取代）
 - **Decision**: `/gemini:implement` 預設 `gemini-4-hydrogen-high`；別名 `flash` → `gemini-3.8-flash-high`、`pro` → `gemini-4-argon-high`（`pro` 部分 superseded by D10）
 - **Rationale**: D6 的 3.6／3.7 都已從 agy 下架（1.5.3 回 `invalid model selection`），不帶 `--model` 會直接失敗。Google 把 Hydrogen 定位為 3.8 Flash 的後繼、主打寫程式與 agentic 工作，review 上也量到與 3.8 打平（見 gemini-review D29），故兩命令回到同一預設。本 repo 沒有 implement 的 eval，Hydrogen 寫程式的品質未量；唯一的實作對照是 2026-10-17 一個重構案例，Argon 與 3.8 Flash 都完成，不足以挑出 Argon
 - **Date**: 2026-11-13
@@ -105,3 +105,8 @@ last_modified: 2026-08-14
 - **Decision**: 不再認 `flash`，別名只剩 `pro`，與 review 一致（見 gemini-review D33）
 - **Rationale**: 目標 `gemini-3.8-flash-high` 已從 agy 下架，改指 Hydrogen 又與預設重複；別名跨命令一致的理由同 D10
 - **Date**: 2026-12-01
+
+### D12: 預設改為 Gemini Helium high，與 review 相同
+- **Decision**: `/gemini:implement` 預設 `gemini-helium-high`，取代 D9 的 `gemini-4-hydrogen-high`；`pro` 維持 `gemini-4-neon-high`
+- **Rationale**: review 改用 Helium（見 gemini-review D34：同批 recall 40/51 對 Hydrogen 約 32/51，同價），implement 跟著換，兩命令維持同一預設，理由同 D9。本 repo 沒有 implement 的 eval，Helium 寫程式的品質未量；這次換預設的依據全來自 review，不代表 Helium 寫程式也比 Hydrogen 好
+- **Date**: 2026-12-21

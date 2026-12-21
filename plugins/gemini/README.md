@@ -119,12 +119,12 @@ It reports three things: requirements that were skipped, functionality nobody as
 
 ### Models
 
-All commands default to `gemini-4-hydrogen-high`, with reasoning effort pinned to `high`. On this repo's review recall eval it matches 3.8 Flash (36/51 vs 35/50) at roughly a sixth of the latency.
+All commands default to `gemini-helium-high`, with reasoning effort pinned to `high`. On this repo's review recall eval, run interleaved with Hydrogen high in one batch, it scored 40/51 against Hydrogen's ~32/51, at the same price and slightly higher latency (~34 s vs ~29 s per case).
 
 | `--model` value | Resolves to |
 |-----------------|-------------|
-| *(omitted)* | `gemini-4-hydrogen-high` |
-| `pro` | `gemini-4-neon-high` — the deeper model; higher recall on review (39/51) at about twice the latency, needs a paid Google AI Pro or Ultra plan |
+| *(omitted)* | `gemini-helium-high` |
+| `pro` | `gemini-4-neon-high` — the deeper model, for explicit opt-in; needs a paid Google AI Pro or Ultra plan |
 | anything else | passed to agy unchanged — run `agy models` for the list |
 
 There is no automatic fallback on quota errors. A 429 surfaces as-is; retry or pass a different `--model`.

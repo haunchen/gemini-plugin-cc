@@ -37,7 +37,7 @@ Claude Code plugin，透過 Antigravity CLI（`agy`）驅動 Gemini 提供第二
 
 ### R7: 模型切換參數
 - **Level**: MUST
-- **Description**: 所有 command 支援 `--model <value>` 參數，未指定時一律 `gemini-4-hydrogen-high`（effort 固定 high）。別名只有 `pro` → `gemini-4-neon-high`（保留供明示選用），其餘值原樣傳給 agy。
+- **Description**: 所有 command 支援 `--model <value>` 參數，未指定時一律 `gemini-helium-high`（effort 固定 high）。別名只有 `pro` → `gemini-4-neon-high`（保留供明示選用），其餘值原樣傳給 agy。
 
 ### R8: Ask 提問功能
 - **Level**: MUST
@@ -280,7 +280,7 @@ Claude Code plugin，透過 Antigravity CLI（`agy`）驅動 Gemini 提供第二
 - **Date**: 2026-09-22
 
 ### D29: 全面改用 Gemini 4 Hydrogen high
-- **Decision**: 所有 command 與 gemini-images 的預設改為 `gemini-4-hydrogen-high`；別名 `flash` → `gemini-3.8-flash-high`、`pro` → `gemini-4-argon-high`（`pro` 部分 superseded by D30）
+- **Decision**: 所有 command 與 gemini-images 的預設改為 `gemini-4-hydrogen-high`；別名 `flash` → `gemini-3.8-flash-high`、`pro` → `gemini-4-argon-high`（`pro` 部分 superseded by D30，預設部分 superseded by D34）
 - **Rationale**: agy 1.5.3 已不接受 `gemini-3.6-flash-high`／`3.7-flash-high`／`3.1-pro-high`（`invalid model selection`），舊預設不帶 `--model` 會直接失敗，非換不可。選 Hydrogen 不選 3.8 Flash 或 Argon 是量出來的：recall eval（fixture、rubric、judge 與 3.8／Argon 那批逐字相同）三輪 36/51，3.8 Flash high 35/50、Argon high 23/51、Argon medium 28/51，fabrication 全為 21/21；主套件單輪 13/13，3.8 為 12/13。逐題是換題不是全面贏——Hydrogen 穩定抓到 AS2、多半抓到 RR1，但 G9 只中 1/3、DR2 三輪全漏，兩題 3.8 都是三輪全中。打平之下決定性的是延遲：recall 每案平均約 31 秒，3.8 約 193 秒。檔位選 high 不選 xhigh：xhigh 三輪 38/51，多出的兩分落在逐輪變異內（RR1、LT1 較穩，G9 反而三輪全漏），延遲卻是 high 的三倍（約 96 秒）。`pro` 改指 Argon 是因為它是同代較重的模型，但在 review 上 recall 較低，只供明示選用。implement 一併換是因為 D6 的兩個選項都已下架；Hydrogen 寫程式的品質尚未在本 repo 量過（見 gemini-implement D9）
 - **Date**: 2026-11-13
 
@@ -303,3 +303,8 @@ Claude Code plugin，透過 Antigravity CLI（`agy`）驅動 Gemini 提供第二
 - **Decision**: 所有 command 不再認 `flash`，別名只剩 `pro`；`--model flash` 照「其餘值」原樣傳給 agy
 - **Rationale**: D29 留下的目標 `gemini-3.8-flash-high` 在 agy 1.5.20 已下架，不在 `agy models` 清單、指定它會被拒，帶 `--model flash` 等於必定失敗。改指 Hydrogen 只是重複不帶 `--model` 的預設，沒有多給使用者任何選擇；留著反而讓人以為還有一個比預設更快的檔位。拿掉後別名只代表「比預設更深」的那一檔，要指定其他模型就給 `agy models` 列出的 slug
 - **Date**: 2026-12-01
+
+### D34: 預設改用 Gemini Helium high
+- **Decision**: 所有 command 與 gemini-images 的預設改為 `gemini-helium-high`，取代 D29 的 `gemini-4-hydrogen-high`；`pro` 維持 `gemini-4-neon-high`
+- **Rationale**: Helium 於 2026-12-18 發布（正式名稱沒有「4」，slug 為 `gemini-helium-*`），價格與 Hydrogen 相同（$1.50／$7.50）。2026-12-21 以 agy 1.5.30 量測，Helium high 與 Hydrogen high 同一批交錯跑，fixture、rubric 與 D30 相同；但 promptfoo 的 anthropic judge 因 OAuth 憑證過期，改用 `claude -p --model claude-sonnet-5` 當 judge provider，所以本批分數只在批內比較，不與 D29～D32 的數字對照。recall 三輪 Helium 14/13/13＝40/51，Hydrogen 12/10/8＝30/51；人工複核 judge 判 FAIL 的格子，Hydrogen 有 2 格屬誤判，校正後約 32/51。逐題看，Helium 勝出的 AS1、DR1、HL2、LT1、RD1、RR1、SF1 三輪結果穩定；G8、DR2、LT2 兩者照樣都漏。代價有三：fabrication 20/21（Hydrogen 21/21），一輪把 N5 的 TRUNCATE CASCADE 缺防護標為 MEDIUM；每案平均輸出 token 8,948，Hydrogen 6,768，多約三成；每案平均延遲 33.9 秒，Hydrogen 29.2 秒。主套件單輪 Helium 12/13、Hydrogen 11/13；Helium 掉的那格是 `ci-memory-optimization` 的 `--expose-gc` HIGH 誤報，與 Argon、Neon、Carbon 同一個，D30 正是以這個誤報作為 Neon 不升預設的理由之一。這次仍升 Helium，是因為對照組 Hydrogen 在同批主套件也只有 11/13，誤報不是 Helium 獨有的退步，而 recall 差距（40 對約 32）遠超過 D29 所見的逐輪變異。檔位選 high 不選 xhigh：同批只跑一輪的 Hydrogen xhigh 為 13/17，每案輸出 23,577 token、94.8 秒，Helium high 的 token 約少六成、速度快近三倍。`pro` 不動：Neon 與 Helium 沒有在同一批比過，D30 的 39/51 與本批分數不能直接比，要不要改指或拿掉 `pro` 待另外量測。implement 一併換是為了兩命令維持同一預設；Helium 寫程式的品質未量（見 gemini-implement D12）
+- **Date**: 2026-12-21
