@@ -64,8 +64,9 @@ if command -v "$AGY_BIN" >/dev/null 2>&1; then
   else
     fail "agy installed but fails to run (check OAuth)"
   fi
-  # --agent silently ignores unknown names, so a missing agent install shows up
-  # as a generic description rather than an error. Check the file instead.
+  # A missing agent makes every hook call fail with `unknown agent`, but the
+  # hook discards agy's stderr and falls back to OCR, so the user never sees
+  # that error. Check the installed file directly.
   if [ -f "${GEMINI_CONFIG_DIR:-$HOME/.gemini}/config/plugins/gemini-images-agents/agents/gemini-image-describe/agent.md" ]; then
     ok "agent installed: gemini-image-describe"
   else

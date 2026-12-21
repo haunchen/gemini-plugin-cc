@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 The two plugins are versioned and released independently. `gemini` uses the bare `vX.Y.Z` tags and plain `## [X.Y.Z]` headings below; `gemini-images` uses `gemini-images-vX.Y.Z` and `## [gemini-images X.Y.Z]`. They moved together up to `v0.2.0` (the agy migration shipped both at 0.2.0) and have diverged since, so a bare version here means `gemini` unless the heading says otherwise. See [CLAUDE.md](CLAUDE.md#releasing) for the tag rules and [Versioning](CLAUDE.md#versioning) for when to bump.
 
+## [gemini-images Unreleased]
+
+`gemini-images` only. Docs and comments; no runtime change.
+
+### Fixed
+
+- **A missing agent is documented as the failure it is.** agy 1.6.1 rejects an unknown `--agent` name with `error: unknown agent "…"` and a non-zero exit; it no longer runs the default agent and returns a generic description. Without `gemini-image-describe` installed, the Gemini half of every image read therefore fails, and the hook falls back to OCR text or the original image. The README, `hooks/image-describe.mjs` and `doctor.sh` now say so, and the troubleshooting section has an entry for "only OCR text comes back" with the command that surfaces the hidden error and the fix: `agy plugin install <repo>/plugins/gemini-images/agy`.
+
 ## [0.3.3] — 2026-12-01
 
 `gemini` only. No agent prompt changed, so there is no need to re-run `/gemini:setup`.
