@@ -10,7 +10,7 @@ Get a devil's advocate review using Gemini via the Antigravity CLI (`agy`). Inst
 
 Check if $ARGUMENTS contains `--model <value>`:
 - If yes: extract the value as MODEL, remove `--model <value>` from $ARGUMENTS
-- If no: set MODEL = `gemini-4-hydrogen-high`
+- If no: set MODEL = `gemini-helium-high`
 
 Map the alias to an agy model slug:
 - `pro` → `gemini-4-neon-high` — the deeper model, for explicit opt-in (needs a paid Google AI Pro or Ultra plan)

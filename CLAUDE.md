@@ -65,7 +65,7 @@ Commands are Markdown files with YAML frontmatter (`description`, `allowed-tools
 echo "$INPUT" | agy --agent gemini-review --model "$MODEL" --print-timeout 5m 2>&1
 ```
 
-All commands default to `gemini-4-hydrogen-high` with effort pinned to `high`. There is no automatic fallback: a quota / rate-limit error surfaces to the user, who can retry or pick another model with `--model`.
+All commands default to `gemini-helium-high` with effort pinned to `high`. There is no automatic fallback: a quota / rate-limit error surfaces to the user, who can retry or pick another model with `--model`.
 
 ### A whitelisted tool is not a permitted tool
 
@@ -103,7 +103,7 @@ Three things about them are load-bearing, and none of them fail loudly:
 
 Change any of the three strings and you must change both sides in the same commit: `plugins/gemini/commands/review.md` and `plugins/gemini/agy/agents/gemini-review/agent.md`.
 
-Hydrogen is the default because it ties 3.8 Flash on the recall eval (36/51 vs 35/50, fabrication 21/21 both) at about a sixth of the latency, while Argon — the heavier model — scored 23/51 with the same agent. `--model pro` resolves to `gemini-4-neon-high`, and any other value passes through to agy unchanged (`agy models` lists the slugs). Neon is the `pro` target rather than the default: it scores higher (39/51) but at over twice Hydrogen's latency, and it repeated the main-suite false positive the suite exists to catch. There is no `flash` alias: the omitted default already is the fast model, and the old target was retired from agy. See `docs/specs/gemini-review.md` D29, D30 and D33.
+Helium is the default because, run interleaved with Hydrogen high in one batch on the same fixtures and rubrics, it scored 40/51 on recall against Hydrogen's ~32/51, at the same price and about 5 s more latency per case. It costs one fabrication gate (20/21 vs 21/21) and about 30% more output tokens, and it repeats the `--expose-gc` main-suite false positive that kept Neon from being the default. That batch used a different judge from earlier runs, so its numbers compare only with each other. `--model pro` resolves to `gemini-4-neon-high`, and any other value passes through to agy unchanged (`agy models` lists the slugs). Neon is the `pro` target as the deeper model for explicit opt-in; it has not been measured against Helium in the same batch. There is no `flash` alias: the omitted default already is the fast model, and the old target was retired from agy. See `docs/specs/gemini-review.md` D29, D30, D33 and D34.
 
 **agy drops retired slugs outright.** `gemini-3.6-flash-high`, `3.7-flash-high` and `3.1-pro-high` all fail with `invalid model selection` on agy 1.5.3, and every command had one of them as its default. When Google ships a new generation, run `agy models` before trusting any hard-coded slug in this repo.
 
@@ -127,7 +127,7 @@ Three things are load-bearing and specific to this command:
 
 The agent has no shell, so it cannot run the tests it writes. It is required to say so rather than report them passing, and the command repeats that when handing back: tests now exist, none has passed.
 
-The default model is `gemini-4-hydrogen-high`, the same as review. Its implement quality has not been measured here — the review eval does not cover writing code. See `docs/specs/gemini-implement.md` D9.
+The default model is `gemini-helium-high`, the same as review. Its implement quality has not been measured here — the review eval does not cover writing code. See `docs/specs/gemini-implement.md` D12.
 
 The prompt's underspecification gate is worth reading before editing it. It lists five literal conditions rather than saying "stop if ambiguous", because the adjective version demonstrably did not work: given "add caching so it is faster" the agent shipped an unbounded cache and reported `DONE`. See D5.
 

@@ -1,6 +1,6 @@
 {
   "name": "gemini",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Gemini via Antigravity CLI for Claude Code — ask, review, adversarial-review, implement",
   "author": {
     "name": "Frank Chen"
